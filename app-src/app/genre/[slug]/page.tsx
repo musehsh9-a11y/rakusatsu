@@ -2,6 +2,13 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { BidCard } from "@/components/bid-card"
 import { genres } from "@/lib/bids"
@@ -64,6 +71,41 @@ export default async function GenrePage({
           <BidCard key={bid.Key} bid={bid} />
         ))}
       </section>
+
+      <section className="flex flex-col gap-4 pt-12">
+              <div className="flex flex-col gap-1">
+                <h2 className="text-xl font-semibold tracking-tight">料金</h2>
+                <p className="text-sm text-muted-foreground">まずは無料版から。</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Card>
+                  <CardHeader>
+                    <CardDescription>無料版</CardDescription>
+                    <CardTitle className="text-3xl">0円</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
+                      <li>週1回ダイジェスト</li>
+                      <li>全国の入札一覧</li>
+                    </ul>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardDescription>有料版</CardDescription>
+                    <CardTitle className="text-3xl">月額3,000円</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
+                      <li>毎日配信</li>
+                      <li>締切3日前アラート</li>
+                      <li>参加資格チェック</li>
+                      <li>地域の絞り込み</li>
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+            </section>
 
       <Separator className="mt-16" />
       <footer className="py-8 text-xs text-muted-foreground">
