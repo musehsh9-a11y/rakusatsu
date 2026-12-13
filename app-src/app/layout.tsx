@@ -5,12 +5,12 @@ import { ThemeProvider } from "@/components/theme-provider"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nyusatsu-seiso.musehsh9.workers.dev"),
-  title: "清掃入札ナビ｜清掃業者のための入札公告チェック",
+  title: "らくさつ｜清掃・警備・設備保守の入札公告チェック",
   description:
     "全国の自治体・公的機関の清掃業務入札公告を毎日チェック。新着だけをメールでお届けします。",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "清掃入札ナビ｜清掃業者のための入札公告チェック",
+    title: "らくさつ｜清掃・警備・設備保守の入札公告チェック",
     description:
       "全国の自治体・公的機関の清掃業務入札公告を毎日チェック。新着だけをメールでお届けします。",
     type: "website",

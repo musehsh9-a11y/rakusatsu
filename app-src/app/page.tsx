@@ -18,7 +18,7 @@ export default function Page() {
       <header className="flex flex-col gap-6 py-12 sm:py-20">
         <div className="flex items-center gap-2">
           <Badge variant="secondary">清掃・警備・設備保守向け</Badge>
-          <span className="text-sm font-semibold tracking-wide">清掃入札ナビ</span>
+          <span className="text-sm font-semibold tracking-wide">らくさつ</span>
         </div>
         <h1 className="break-keep text-4xl font-bold leading-[1.2] tracking-tight sm:text-5xl sm:leading-[1.15]">
           入札公告、
@@ -30,7 +30,7 @@ export default function Page() {
         </p>
         <div className="flex flex-col items-stretch gap-3 sm:items-start">
           <Button asChild size="lg" className="h-12 w-full px-8 text-base sm:w-auto">
-            <a href="mailto:musehsh9@gmail.com?subject=%E6%B8%85%E6%8E%83%E5%85%A5%E6%9C%AD%E3%83%8A%E3%83%93%E5%85%88%E8%A1%8C%E7%99%BB%E9%8C%B2">
+            <a href="mailto:musehsh9@gmail.com?subject=%E3%82%89%E3%81%8F%E3%81%95%E3%81%A4%E5%85%88%E8%A1%8C%E7%99%BB%E9%8C%B2">
               無料で先行登録する
             </a>
           </Button>
