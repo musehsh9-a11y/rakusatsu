@@ -38,27 +38,7 @@ export default function Page() {
             週1回の無料ダイジェストから。いつでも解除できます。
           </p>
         </div>
-        <div className="grid grid-cols-3 gap-3 pt-4">
-          <Card className="py-0">
-            <CardContent className="flex flex-col gap-1 px-4 py-4 sm:px-5">
-              <span className="text-2xl font-bold tracking-tight sm:text-3xl">{bids.length}件</span>
-              <span className="text-xs text-muted-foreground">直近14日間の清掃入札</span>
-            </CardContent>
-          </Card>
-          <Card className="py-0">
-            <CardContent className="flex flex-col gap-1 px-4 py-4 sm:px-5">
-              <span className="text-2xl font-bold tracking-tight sm:text-3xl">{prefs.length}都道府県</span>
-              <span className="text-xs text-muted-foreground">公告があった地域</span>
-            </CardContent>
-          </Card>
-          <Card className="py-0">
-            <CardContent className="flex flex-col gap-1 px-4 py-4 sm:px-5">
-              <span className="text-2xl font-bold tracking-tight sm:text-3xl">毎日</span>
-              <span className="text-xs text-muted-foreground">新着チェック</span>
-            </CardContent>
-          </Card>
-        </div>
-      </header>
+        </header>
 
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
