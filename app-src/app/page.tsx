@@ -15,12 +15,12 @@ import { bids, prefs } from "@/lib/bids"
 export default function Page() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col px-5">
-      <header className="flex flex-col gap-6 py-20">
+      <header className="flex flex-col gap-6 py-12 sm:py-20">
         <div className="flex items-center gap-2">
           <Badge variant="secondary">清掃業者向け</Badge>
           <span className="text-sm font-semibold tracking-wide">清掃入札ナビ</span>
         </div>
-        <h1 className="text-5xl font-bold leading-[1.15] tracking-tight">
+        <h1 className="break-keep text-4xl font-bold leading-[1.2] tracking-tight sm:text-5xl sm:leading-[1.15]">
           清掃の入札公告、
           <br />
           見逃していませんか。
@@ -28,8 +28,8 @@ export default function Page() {
         <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
           全国の自治体・公的機関が出す清掃業務の入札公告を毎日チェックして、新着だけをメールでお届けします。公告サイトを毎日見回る手間は、もう要りません。
         </p>
-        <div className="flex flex-col items-start gap-3">
-          <Button asChild size="lg" className="h-12 px-8 text-base">
+        <div className="flex flex-col items-stretch gap-3 sm:items-start">
+          <Button asChild size="lg" className="h-12 w-full px-8 text-base sm:w-auto">
             <a href="mailto:musehsh9@gmail.com?subject=%E6%B8%85%E6%8E%83%E5%85%A5%E6%9C%AD%E3%83%8A%E3%83%93%E5%85%88%E8%A1%8C%E7%99%BB%E9%8C%B2">
               無料で先行登録する
             </a>
@@ -40,20 +40,20 @@ export default function Page() {
         </div>
         <div className="grid grid-cols-3 gap-3 pt-4">
           <Card className="py-0">
-            <CardContent className="flex flex-col gap-1 px-5 py-4">
-              <span className="text-3xl font-bold tracking-tight">{bids.length}件</span>
+            <CardContent className="flex flex-col gap-1 px-4 py-4 sm:px-5">
+              <span className="text-2xl font-bold tracking-tight sm:text-3xl">{bids.length}件</span>
               <span className="text-xs text-muted-foreground">直近14日間の清掃入札</span>
             </CardContent>
           </Card>
           <Card className="py-0">
-            <CardContent className="flex flex-col gap-1 px-5 py-4">
-              <span className="text-3xl font-bold tracking-tight">{prefs.length}都道府県</span>
+            <CardContent className="flex flex-col gap-1 px-4 py-4 sm:px-5">
+              <span className="text-2xl font-bold tracking-tight sm:text-3xl">{prefs.length}都道府県</span>
               <span className="text-xs text-muted-foreground">公告があった地域</span>
             </CardContent>
           </Card>
           <Card className="py-0">
-            <CardContent className="flex flex-col gap-1 px-5 py-4">
-              <span className="text-3xl font-bold tracking-tight">毎日</span>
+            <CardContent className="flex flex-col gap-1 px-4 py-4 sm:px-5">
+              <span className="text-2xl font-bold tracking-tight sm:text-3xl">毎日</span>
               <span className="text-xs text-muted-foreground">新着チェック</span>
             </CardContent>
           </Card>
