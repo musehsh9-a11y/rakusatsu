@@ -39,6 +39,20 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "らくさつ",
+              url: "https://nyusatsu-seiso.musehsh9.workers.dev/",
+              description:
+                "全国の自治体・公的機関の清掃・警備・設備保守の入札公告を毎日チェックして新着をお届けします。",
+              inLanguage: "ja",
+            }),
+          }}
+        />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
