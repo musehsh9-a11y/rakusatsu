@@ -4,250 +4,264 @@
 <title>清掃入札ナビ｜清掃業者のための入札公告チェック</title>
 <meta name="description" content="全国の自治体・公的機関の清掃業務入札公告を毎日チェック。新着だけをメールでお届けします。">
 <style>
+:root{--background:#fff;--foreground:#09090b;--muted:#71717a;--border:#e4e4e7;
+--primary:#18181b;--primary-fg:#fafafa;--accent:#f4f4f5;--radius:12px}
 *{box-sizing:border-box}
-body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;margin:0;color:#1c2430;background:#fbfcfe;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{padding:56px 0 8px}
-.logo{font-size:15px;font-weight:700;letter-spacing:.12em;color:#1a56db}
-h1{font-size:34px;line-height:1.35;margin:14px 0 12px;font-weight:800}
-.lead{font-size:17px;color:#44506a;margin:0 0 28px}
-.cta{display:inline-block;background:#1a56db;color:#fff;text-decoration:none;font-weight:700;
-padding:14px 28px;border-radius:999px;font-size:16px}
-.cta-sub{display:block;color:#7a8699;font-size:13px;margin-top:10px}
-section{padding:36px 0 0}
-h2{font-size:20px;margin:0 0 6px}
-.note{color:#66738a;font-size:14px;margin:0 0 16px}
-.bid{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e6ebf2;
-border-radius:12px;padding:14px 18px;margin:0 0 10px}
-.bid:hover{border-color:#1a56db}
-.meta{display:block;font-size:12px;color:#8a95a9;letter-spacing:.04em}
-.title{display:block;font-weight:700;font-size:16px;margin:2px 0}
-.org{display:block;font-size:13px;color:#66738a}
+body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+margin:0;background:var(--background);color:var(--foreground);line-height:1.7;
+-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 8px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.02em}
+.logo::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--primary)}
+h1{font-size:38px;line-height:1.3;letter-spacing:-.02em;margin:20px 0 14px;font-weight:700}
+.lead{font-size:17px;color:var(--muted);margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:10px;
+background:var(--primary);color:var(--primary-fg);text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{opacity:.88}
+.cta-sub{display:block;color:var(--muted);font-size:13px;margin-top:12px}
+section{padding:44px 0 0}
+h2{font-size:20px;letter-spacing:-.01em;margin:0 0 4px}
+.note{color:var(--muted);font-size:14px;margin:0 0 18px}
+.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--border);
+border-radius:var(--radius);padding:16px 18px;margin:0 0 10px;background:#fff;
+transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#d4d4d8;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.badge{font-size:12px;font-weight:600;background:var(--accent);border:1px solid var(--border);
+border-radius:999px;padding:1px 10px}
+.date{font-size:12px;color:var(--muted)}
+.card-title{font-weight:600;font-size:16px;line-height:1.55}
+.card-org{font-size:13px;color:var(--muted);margin-top:2px}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.plan{background:#fff;border:1px solid #e6ebf2;border-radius:12px;padding:18px}
-.plan .price{font-size:24px;font-weight:800}
-.plan ul{margin:8px 0 0;padding-left:18px;color:#44506a;font-size:14px}
-footer{padding:44px 0 56px;color:#8a95a9;font-size:12px}
-@media(max-width:560px){h1{font-size:27px}.plans{grid-template-columns:1fr}}
+.plan{border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.plan-name{font-size:14px;font-weight:600;color:var(--muted)}
+.price{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:4px 0}
+.plan ul{margin:10px 0 0;padding:0;list-style:none;color:#3f3f46;font-size:14px}
+.plan li{padding:3px 0 3px 20px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--muted)}
+footer{padding:48px 0 64px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:48px}
+@media(max-width:560px){h1{font-size:29px}.plans{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <header>
 <div class="logo">清掃入札ナビ</div>
 <h1>清掃の入札公告、<br>見逃していませんか。</h1>
 <p class="lead">全国の自治体・公的機関が出す清掃業務の入札公告を毎日チェックして、新着だけをメールでお届けします。</p>
-<a class="cta" href="mailto:musehsh9@gmail.com?subject=%E6%B8%85%E6%8E%83%E5%85%A5%E6%9C%AD%E3%83%8A%E3%83%93%E5%85%88%E8%A1%8C%E7%99%BB%E9%8C%B2">無料で先行登録する</a>
+<a class="btn" href="mailto:musehsh9@gmail.com?subject=%E6%B8%85%E6%8E%83%E5%85%A5%E6%9C%AD%E3%83%8A%E3%83%93%E5%85%88%E8%A1%8C%E7%99%BB%E9%8C%B2">無料で先行登録する</a>
 <span class="cta-sub">週1回の無料ダイジェストから。いつでも解除できます。</span>
 </header>
 <section>
 <h2>直近14日間の清掃入札 67件</h2>
 <p class="note">実際に公告された案件です。タップすると公式公告が開きます。</p>
-<a class="bid" href="https://www.u-toyama.ac.jp/wp/wp-content/uploads/c42be87a88e926199c66c86af1a49ab2.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-11　富山県</span>
-<span class="title">富山大学五福キャンパス建物清掃業務請負 一式</span>
-<span class="org">国立大学法人富山大学</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-11　茨城県</span>
-<span class="title">令和９年度 茨城労働局管内１７施設における清掃等業務委託 一式</span>
-<span class="org">厚生労働省</span></a>
-<a class="bid" href="https://shisetsu.ynu.ac.jp/gakugai/shisetsu/5kouji/koukoku/zengakuwebusite/seifuchotatsu/checkPermission.php?f=GaqublKoAw7U%2FUvsnHN0%2BXRNbnVrdjdyVGRtV2czeERwd1hqRFE9PQ%3D%3D" target="_blank" rel="noopener">
-<span class="meta">2026-12-11　神奈川県</span>
-<span class="title">2027〜2028年度横浜国立大学清掃業務</span>
-<span class="org">国立大学法人横浜国立大学</span></a>
-<a class="bid" href="https://shisetsu.ynu.ac.jp/gakugai/shisetsu/5kouji/koukoku/zengakuwebusite/seifuchotatsu/checkPermission.php?f=BWXdC2PQgc%2Bfdy%2FJRbTeGExCRmk0aUVWWEZ5Q016RjZYOTNvSWc9PQ%3D%3D" target="_blank" rel="noopener">
-<span class="meta">2026-12-11　神奈川県</span>
-<span class="title">2027〜2028年度横浜国立大学清掃業務</span>
-<span class="org">国立大学法人横浜国立大学</span></a>
-<a class="bid" href="https://www.kek.jp/wp-content/uploads/2026/12/261211_Cleaning-survice.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-11　茨城県</span>
-<span class="title">建物内清掃業務（つくばキャンパス） 一式</span>
-<span class="org">大学共同利用機関法人高エネルギー加速器研究機構</span></a>
-<a class="bid" href="https://www.ntj.jac.go.jp/assets/files/03_chotatsu/noh/2026/12/kokoku_R9-10_cleaning_noh.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-11　東京都</span>
-<span class="title">令和９・１０年度国立能楽堂構内清掃業務</span>
-<span class="org">独立行政法人日本芸術文化振興会</span></a>
-<a class="bid" href="https://www.jniosh.johas.go.jp/procure/pdf/tendering_01-26_2.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-11　東京都</span>
-<span class="title">労働安全衛生総合研究所（清瀬地区）における清掃業務[PDF]</span>
-<span class="org">独立行政法人労働者健康安全機構労働安全衛生総合研究所</span></a>
-<a class="bid" href="https://chotatsu.jimu.kyushu-u.ac.jp/data/g_files/20261211_%E5%85%A5%E6%9C%AD_%E7%AC%AC32%E5%8F%B7_1517.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-11　福岡県</span>
-<span class="title">九州大学病院キャンパスの建物清掃</span>
-<span class="org">国立大学法人九州大学</span></a>
-<a class="bid" href="https://www.city.iwata.shizuoka.jp/_res/projects/default_project/_page_/001/015/952/R63001suidou_tenken/1210koukoku.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-10　静岡県</span>
-<span class="title">令和8年度 磐田市配水池清掃点検業務委託 入札</span>
-<span class="org">静岡県磐田市</span></a>
-<a class="bid" href="https://www.ndmc.ac.jp/wp-content/uploads/2026/12/134_08-07-31B-0028.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-10　埼玉県</span>
-<span class="title">雨水排水側溝等清掃</span>
-<span class="org">防衛省防衛医科大学</span></a>
-<a class="bid" href="https://www.miyakonojo-nct.ac.jp/tender/data/34e45f772e4143e1f2cdfc0b1a9e878c_1.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-10　宮崎県</span>
-<span class="title">管理棟その他構内建物清掃業務委託（書類提出期限：令和9年1月6日）</span>
-<span class="org">独立行政法人国立高等専門学校機構都城工業高等専門学校</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-09　京都府</span>
-<span class="title">国立国会図書館関西館庁舎清掃作業 1式</span>
-<span class="org">衆議院</span></a>
-<a class="bid" href="https://www.city.kadoma.osaka.jp/material/files/group/32/okiseisouzissiyouryou.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-09　大阪府</span>
-<span class="title">【見積提出期限：12月21日】門真市立沖小学校放課後児童クラブ内清掃作業業務委託(2回目)</span>
-<span class="org">大阪府門真市</span></a>
-<a class="bid" href="https://www.kanazawa.pa.hrr.mlit.go.jp/file/8e8f91f1.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-09　石川県</span>
-<span class="title">受水槽清掃及び水質検査</span>
-<span class="org">国土交通省北陸地方整備局金沢港湾・空港整備事務所</span></a>
-<a class="bid" href="https://www.niye.go.jp/wp-content/uploads/2026/12/20261209_nyc_seisou.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-09　東京都</span>
-<span class="title">国立オリンピック記念青少年総合センター屋内清掃業務外 一式</span>
-<span class="org">独立行政法人国立青少年教育振興機構</span></a>
-<a class="bid" href="https://keiyaku.jaea.go.jp/compe/02/pdf/0902C00191.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-09　茨城県</span>
-<span class="title">【電子入札】【電子契約】原子力科学研究所施設清掃業務請負</span>
-<span class="org">国立研究開発法人日本原子力研究開発機構本部</span></a>
-<a class="bid" href="https://www.fukuoka-edu.ac.jp/about/procurement/glb0i00000000zkf-att/u37obe00000005kg.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-09　福岡県</span>
-<span class="title">福岡教育大学建物清掃業務</span>
-<span class="org">国立大学法人福岡教育大学</span></a>
-<a class="bid" href="https://hachinohe.hosp.go.jp/image/medicalpersonnel/procure/pdf/20261209.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-09　青森県</span>
-<span class="title">設備・庁舎管理業務請負契約 一式</span>
-<span class="org">独立行政法人国立病院機構八戸病院</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-09　茨城県</span>
-<span class="title">令和９年度 茨城労働総合庁舎外２庁舎施設管理業務委託 一式</span>
-<span class="org">厚生労働省</span></a>
-<a class="bid" href="https://toyama.hosp.go.jp/files/000265033.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-08　富山県</span>
-<span class="title">院内清掃業務委託</span>
-<span class="org">独立行政法人国立病院機構富山病院</span></a>
-<a class="bid" href="https://komorokogen.hosp.go.jp/images/bid/seisou_itaku.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-08　長野県</span>
-<span class="title">清掃業務委託</span>
-<span class="org">独立行政法人国立病院機構小諸高原病院</span></a>
-<a class="bid" href="https://www.city.chiba.jp/somu/somu/somu/kojibunsyo/documents/08suikk0015.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-08　千葉県</span>
-<span class="title">大木戸浄水場外1施設設備点検業務委託、平川浄水場外9施設設備点検業務委託、大野台送水ポンプ場設備点検業務委託、計量施設外2施設設備点検業務委託、高根給水場配水池点検清掃業務委託</span>
-<span class="org">千葉県千葉市</span></a>
-<a class="bid" href="https://tokyoh.johas.go.jp/wp-content/uploads/2026/12/1-2.%E5%85%A5%E6%9C%AD%E5%85%AC%E5%91%8A%EF%BC%88%E8%81%B7%E5%93%A1%E5%AE%BF%E8%88%8E%E7%AE%A1%E7%90%86%E5%8F%8A%E3%81%B3%E6%B8%85%E6%8E%83%E6%A5%AD%E5%8B%99%EF%BC%89.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-07　東京都</span>
-<span class="title">職員宿舎管理及び清掃業務</span>
-<span class="org">独立行政法人労働者健康安全機構東京労災病院</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-07　山口県</span>
-<span class="title">山口地方裁判所外９庁庁舎清掃業務等</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.city.yokkaichi.mie.jp/new_water/wp/wp-content/uploads/2026/12/D013koukoku.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-07　三重県</span>
-<span class="title">D013朝明ポンプ場沈砂池清掃業務委託</span>
-<span class="org">三重県四日市市</span></a>
-<a class="bid" href="https://www2.nyusatsu.city.kyoto.lg.jp/keiyaku/ebid/buppin/./2027/200240.htm" target="_blank" rel="noopener">
-<span class="meta">2026-12-07　京都府</span>
-<span class="title">（単価契約）ダンプ（清掃ごみ等）９トン以上及びプレスパッカー４トン以上庸車（南部クリーンセンター）</span>
-<span class="org">京都府京都市</span></a>
-<a class="bid" href="https://company.jra.jp/0804/etc/etc02/chotatsu/ippan/0812/tokutei-ippan-kyoto-1207-01.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-07　</span>
-<span class="title">2027年度京都競馬場お客様エリア及び周辺道路等清掃業務</span>
-<span class="org">日本中央競馬会</span></a>
-<a class="bid" href="https://company.jra.jp/0504/etc/etc02/chotatsu/ippan/08/0812/tokutei-tokyo-1207.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-07　</span>
-<span class="title">東京競馬場お客様エリア及び周辺道路等清掃業務 一式</span>
-<span class="org">日本中央競馬会</span></a>
-<a class="bid" href="https://www.city.niihama.lg.jp/uploaded/attachment/85048.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-07　愛媛県</span>
-<span class="title">清第５号 清掃センター照明ＬＥＤ化改修工事（１２月２８日開札）</span>
-<span class="org">愛媛県新居浜市</span></a>
-<a class="bid" href="https://www.akita-u.ac.jp/honbu/info/pdf/r8/r81207.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-07　秋田県</span>
-<span class="title">秋田大学医学部附属病院ほか清掃業務</span>
-<span class="org">国立大学法人秋田大学</span></a>
-<a class="bid" href="https://company.jra.jp/1004/etc/etc02/chotatsu_g/ippan/08/0812/ippan-kokura-1207-04.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-07　</span>
-<span class="title">小倉競馬場子ども向け施設管理運営業務</span>
-<span class="org">日本中央競馬会</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　大阪府</span>
-<span class="title">大阪高地簡裁合同庁舎等清掃業務</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　新潟県</span>
-<span class="title">新潟地方裁判所、新潟家庭裁判所庁舎等清掃業務</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　大阪府</span>
-<span class="title">大阪地方裁判所執行部等合同庁舎等清掃業務</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　茨城県</span>
-<span class="title">庁舎清掃業務</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　東京都</span>
-<span class="title">東京高等・地方・簡易裁判所合同庁舎清掃業務</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　岩手県</span>
-<span class="title">盛岡地方裁判所庁舎等清掃業務</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　東京都</span>
-<span class="title">令和９年度東京地方裁判所民事執行センター等の庁舎清掃業務</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　青森県</span>
-<span class="title">青森地方裁判所庁舎等清掃業務（電子入札対象案件）</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　北海道</span>
-<span class="title">日常清掃等請負契約（各運輸支局・事務所）</span>
-<span class="org">国土交通省</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　宮城県</span>
-<span class="title">令和９年度仙台高等裁判所合同庁舎等清掃業務</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　山形県</span>
-<span class="title">山形地方裁判所庁舎等清掃業務</span>
-<span class="org">最高裁判所</span></a>
-<a class="bid" href="https://www.qst.go.jp/uploaded/attachment/54275.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-04　千葉県</span>
-<span class="title">（RE-00150）QST病院等清掃業務【掲載期間：2026年12月4日～2026年12月24日】</span>
-<span class="org">国立研究開発法人量子科学技術研究開発機構本部・放射線医学総合研究所</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-03　東京都</span>
-<span class="title">本庁舎等の清掃作業 １式</span>
-<span class="org">衆議院</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-03　栃木県</span>
-<span class="title">令和８年度宇都宮法務総合庁舎床面等定期清掃作業一式</span>
-<span class="org">法務省</span></a>
-<a class="bid" href="https://www.nmao.go.jp/wp-content/uploads/2026/12/tender_20261203_cleaning.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-03　大阪府</span>
-<span class="title">国立国際美術館清掃請負契約</span>
-<span class="org">独立行政法人国立美術館国立国際美術館</span></a>
-<a class="bid" href="https://www.city.iwanuma.miyagi.jp/business/keiyaku/R81203_jyougesuidoukoukoku_45.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-03　宮城県</span>
-<span class="title">令和８年度 岩沼市公共下水道事業 汚水管・伏越マンホール清掃業務</span>
-<span class="org">宮城県岩沼市</span></a>
-<a class="bid" href="https://houmukyoku.moj.go.jp/utsunomiya/content/001474732.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-03　栃木県</span>
-<span class="title">令和８年度宇都宮法務総合庁舎床面等定期清掃作業 一式</span>
-<span class="org">法務省宇都宮地方法務局</span></a>
-<a class="bid" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
-<span class="meta">2026-12-02　岡山県</span>
-<span class="title">令和8年度岡山刑務所庁舎清掃業務請負契約（第4四半期）</span>
-<span class="org">法務省</span></a>
-<a class="bid" href="https://www.city.shiogama.miyagi.jp/uploaded/life/59941_155184_misc.pdf" target="_blank" rel="noopener">
-<span class="meta">2026-12-02　宮城県</span>
-<span class="title">令８−依・単 清掃工場改修工事</span>
-<span class="org">宮城県塩竃市</span></a>
+<a class="card" href="https://www.u-toyama.ac.jp/wp/wp-content/uploads/c42be87a88e926199c66c86af1a49ab2.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">富山県</span><span class="date">2026-12-11</span></div>
+<div class="card-title">富山大学五福キャンパス建物清掃業務請負 一式</div>
+<div class="card-org">国立大学法人富山大学</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">茨城県</span><span class="date">2026-12-11</span></div>
+<div class="card-title">令和９年度 茨城労働局管内１７施設における清掃等業務委託 一式</div>
+<div class="card-org">厚生労働省</div></a>
+<a class="card" href="https://shisetsu.ynu.ac.jp/gakugai/shisetsu/5kouji/koukoku/zengakuwebusite/seifuchotatsu/checkPermission.php?f=GaqublKoAw7U%2FUvsnHN0%2BXRNbnVrdjdyVGRtV2czeERwd1hqRFE9PQ%3D%3D" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">神奈川県</span><span class="date">2026-12-11</span></div>
+<div class="card-title">2027〜2028年度横浜国立大学清掃業務</div>
+<div class="card-org">国立大学法人横浜国立大学</div></a>
+<a class="card" href="https://shisetsu.ynu.ac.jp/gakugai/shisetsu/5kouji/koukoku/zengakuwebusite/seifuchotatsu/checkPermission.php?f=BWXdC2PQgc%2Bfdy%2FJRbTeGExCRmk0aUVWWEZ5Q016RjZYOTNvSWc9PQ%3D%3D" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">神奈川県</span><span class="date">2026-12-11</span></div>
+<div class="card-title">2027〜2028年度横浜国立大学清掃業務</div>
+<div class="card-org">国立大学法人横浜国立大学</div></a>
+<a class="card" href="https://www.kek.jp/wp-content/uploads/2026/12/261211_Cleaning-survice.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">茨城県</span><span class="date">2026-12-11</span></div>
+<div class="card-title">建物内清掃業務（つくばキャンパス） 一式</div>
+<div class="card-org">大学共同利用機関法人高エネルギー加速器研究機構</div></a>
+<a class="card" href="https://www.ntj.jac.go.jp/assets/files/03_chotatsu/noh/2026/12/kokoku_R9-10_cleaning_noh.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">東京都</span><span class="date">2026-12-11</span></div>
+<div class="card-title">令和９・１０年度国立能楽堂構内清掃業務</div>
+<div class="card-org">独立行政法人日本芸術文化振興会</div></a>
+<a class="card" href="https://www.jniosh.johas.go.jp/procure/pdf/tendering_01-26_2.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">東京都</span><span class="date">2026-12-11</span></div>
+<div class="card-title">労働安全衛生総合研究所（清瀬地区）における清掃業務[PDF]</div>
+<div class="card-org">独立行政法人労働者健康安全機構労働安全衛生総合研究所</div></a>
+<a class="card" href="https://chotatsu.jimu.kyushu-u.ac.jp/data/g_files/20261211_%E5%85%A5%E6%9C%AD_%E7%AC%AC32%E5%8F%B7_1517.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">福岡県</span><span class="date">2026-12-11</span></div>
+<div class="card-title">九州大学病院キャンパスの建物清掃</div>
+<div class="card-org">国立大学法人九州大学</div></a>
+<a class="card" href="https://www.city.iwata.shizuoka.jp/_res/projects/default_project/_page_/001/015/952/R63001suidou_tenken/1210koukoku.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">静岡県</span><span class="date">2026-12-10</span></div>
+<div class="card-title">令和8年度 磐田市配水池清掃点検業務委託 入札</div>
+<div class="card-org">静岡県磐田市</div></a>
+<a class="card" href="https://www.ndmc.ac.jp/wp-content/uploads/2026/12/134_08-07-31B-0028.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">埼玉県</span><span class="date">2026-12-10</span></div>
+<div class="card-title">雨水排水側溝等清掃</div>
+<div class="card-org">防衛省防衛医科大学</div></a>
+<a class="card" href="https://www.miyakonojo-nct.ac.jp/tender/data/34e45f772e4143e1f2cdfc0b1a9e878c_1.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">宮崎県</span><span class="date">2026-12-10</span></div>
+<div class="card-title">管理棟その他構内建物清掃業務委託（書類提出期限：令和9年1月6日）</div>
+<div class="card-org">独立行政法人国立高等専門学校機構都城工業高等専門学校</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">京都府</span><span class="date">2026-12-09</span></div>
+<div class="card-title">国立国会図書館関西館庁舎清掃作業 1式</div>
+<div class="card-org">衆議院</div></a>
+<a class="card" href="https://www.city.kadoma.osaka.jp/material/files/group/32/okiseisouzissiyouryou.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">大阪府</span><span class="date">2026-12-09</span></div>
+<div class="card-title">【見積提出期限：12月21日】門真市立沖小学校放課後児童クラブ内清掃作業業務委託(2回目)</div>
+<div class="card-org">大阪府門真市</div></a>
+<a class="card" href="https://www.kanazawa.pa.hrr.mlit.go.jp/file/8e8f91f1.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">石川県</span><span class="date">2026-12-09</span></div>
+<div class="card-title">受水槽清掃及び水質検査</div>
+<div class="card-org">国土交通省北陸地方整備局金沢港湾・空港整備事務所</div></a>
+<a class="card" href="https://www.niye.go.jp/wp-content/uploads/2026/12/20261209_nyc_seisou.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">東京都</span><span class="date">2026-12-09</span></div>
+<div class="card-title">国立オリンピック記念青少年総合センター屋内清掃業務外 一式</div>
+<div class="card-org">独立行政法人国立青少年教育振興機構</div></a>
+<a class="card" href="https://keiyaku.jaea.go.jp/compe/02/pdf/0902C00191.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">茨城県</span><span class="date">2026-12-09</span></div>
+<div class="card-title">【電子入札】【電子契約】原子力科学研究所施設清掃業務請負</div>
+<div class="card-org">国立研究開発法人日本原子力研究開発機構本部</div></a>
+<a class="card" href="https://www.fukuoka-edu.ac.jp/about/procurement/glb0i00000000zkf-att/u37obe00000005kg.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">福岡県</span><span class="date">2026-12-09</span></div>
+<div class="card-title">福岡教育大学建物清掃業務</div>
+<div class="card-org">国立大学法人福岡教育大学</div></a>
+<a class="card" href="https://hachinohe.hosp.go.jp/image/medicalpersonnel/procure/pdf/20261209.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">青森県</span><span class="date">2026-12-09</span></div>
+<div class="card-title">設備・庁舎管理業務請負契約 一式</div>
+<div class="card-org">独立行政法人国立病院機構八戸病院</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">茨城県</span><span class="date">2026-12-09</span></div>
+<div class="card-title">令和９年度 茨城労働総合庁舎外２庁舎施設管理業務委託 一式</div>
+<div class="card-org">厚生労働省</div></a>
+<a class="card" href="https://toyama.hosp.go.jp/files/000265033.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">富山県</span><span class="date">2026-12-08</span></div>
+<div class="card-title">院内清掃業務委託</div>
+<div class="card-org">独立行政法人国立病院機構富山病院</div></a>
+<a class="card" href="https://komorokogen.hosp.go.jp/images/bid/seisou_itaku.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">長野県</span><span class="date">2026-12-08</span></div>
+<div class="card-title">清掃業務委託</div>
+<div class="card-org">独立行政法人国立病院機構小諸高原病院</div></a>
+<a class="card" href="https://www.city.chiba.jp/somu/somu/somu/kojibunsyo/documents/08suikk0015.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">千葉県</span><span class="date">2026-12-08</span></div>
+<div class="card-title">大木戸浄水場外1施設設備点検業務委託、平川浄水場外9施設設備点検業務委託、大野台送水ポンプ場設備点検業務委託、計量施設外2施設設備点検業務委託、高根給水場配水池点検清掃業務委託</div>
+<div class="card-org">千葉県千葉市</div></a>
+<a class="card" href="https://tokyoh.johas.go.jp/wp-content/uploads/2026/12/1-2.%E5%85%A5%E6%9C%AD%E5%85%AC%E5%91%8A%EF%BC%88%E8%81%B7%E5%93%A1%E5%AE%BF%E8%88%8E%E7%AE%A1%E7%90%86%E5%8F%8A%E3%81%B3%E6%B8%85%E6%8E%83%E6%A5%AD%E5%8B%99%EF%BC%89.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">東京都</span><span class="date">2026-12-07</span></div>
+<div class="card-title">職員宿舎管理及び清掃業務</div>
+<div class="card-org">独立行政法人労働者健康安全機構東京労災病院</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">山口県</span><span class="date">2026-12-07</span></div>
+<div class="card-title">山口地方裁判所外９庁庁舎清掃業務等</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.city.yokkaichi.mie.jp/new_water/wp/wp-content/uploads/2026/12/D013koukoku.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">三重県</span><span class="date">2026-12-07</span></div>
+<div class="card-title">D013朝明ポンプ場沈砂池清掃業務委託</div>
+<div class="card-org">三重県四日市市</div></a>
+<a class="card" href="https://www2.nyusatsu.city.kyoto.lg.jp/keiyaku/ebid/buppin/./2027/200240.htm" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">京都府</span><span class="date">2026-12-07</span></div>
+<div class="card-title">（単価契約）ダンプ（清掃ごみ等）９トン以上及びプレスパッカー４トン以上庸車（南部クリーンセンター）</div>
+<div class="card-org">京都府京都市</div></a>
+<a class="card" href="https://company.jra.jp/0804/etc/etc02/chotatsu/ippan/0812/tokutei-ippan-kyoto-1207-01.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge"></span><span class="date">2026-12-07</span></div>
+<div class="card-title">2027年度京都競馬場お客様エリア及び周辺道路等清掃業務</div>
+<div class="card-org">日本中央競馬会</div></a>
+<a class="card" href="https://company.jra.jp/0504/etc/etc02/chotatsu/ippan/08/0812/tokutei-tokyo-1207.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge"></span><span class="date">2026-12-07</span></div>
+<div class="card-title">東京競馬場お客様エリア及び周辺道路等清掃業務 一式</div>
+<div class="card-org">日本中央競馬会</div></a>
+<a class="card" href="https://www.city.niihama.lg.jp/uploaded/attachment/85048.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">愛媛県</span><span class="date">2026-12-07</span></div>
+<div class="card-title">清第５号 清掃センター照明ＬＥＤ化改修工事（１２月２８日開札）</div>
+<div class="card-org">愛媛県新居浜市</div></a>
+<a class="card" href="https://www.akita-u.ac.jp/honbu/info/pdf/r8/r81207.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">秋田県</span><span class="date">2026-12-07</span></div>
+<div class="card-title">秋田大学医学部附属病院ほか清掃業務</div>
+<div class="card-org">国立大学法人秋田大学</div></a>
+<a class="card" href="https://company.jra.jp/1004/etc/etc02/chotatsu_g/ippan/08/0812/ippan-kokura-1207-04.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge"></span><span class="date">2026-12-07</span></div>
+<div class="card-title">小倉競馬場子ども向け施設管理運営業務</div>
+<div class="card-org">日本中央競馬会</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">大阪府</span><span class="date">2026-12-04</span></div>
+<div class="card-title">大阪高地簡裁合同庁舎等清掃業務</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">新潟県</span><span class="date">2026-12-04</span></div>
+<div class="card-title">新潟地方裁判所、新潟家庭裁判所庁舎等清掃業務</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">大阪府</span><span class="date">2026-12-04</span></div>
+<div class="card-title">大阪地方裁判所執行部等合同庁舎等清掃業務</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">茨城県</span><span class="date">2026-12-04</span></div>
+<div class="card-title">庁舎清掃業務</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">東京都</span><span class="date">2026-12-04</span></div>
+<div class="card-title">東京高等・地方・簡易裁判所合同庁舎清掃業務</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">岩手県</span><span class="date">2026-12-04</span></div>
+<div class="card-title">盛岡地方裁判所庁舎等清掃業務</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">東京都</span><span class="date">2026-12-04</span></div>
+<div class="card-title">令和９年度東京地方裁判所民事執行センター等の庁舎清掃業務</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">青森県</span><span class="date">2026-12-04</span></div>
+<div class="card-title">青森地方裁判所庁舎等清掃業務（電子入札対象案件）</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">北海道</span><span class="date">2026-12-04</span></div>
+<div class="card-title">日常清掃等請負契約（各運輸支局・事務所）</div>
+<div class="card-org">国土交通省</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">宮城県</span><span class="date">2026-12-04</span></div>
+<div class="card-title">令和９年度仙台高等裁判所合同庁舎等清掃業務</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">山形県</span><span class="date">2026-12-04</span></div>
+<div class="card-title">山形地方裁判所庁舎等清掃業務</div>
+<div class="card-org">最高裁判所</div></a>
+<a class="card" href="https://www.qst.go.jp/uploaded/attachment/54275.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">千葉県</span><span class="date">2026-12-04</span></div>
+<div class="card-title">（RE-00150）QST病院等清掃業務【掲載期間：2026年12月4日～2026年12月24日】</div>
+<div class="card-org">国立研究開発法人量子科学技術研究開発機構本部・放射線医学総合研究所</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">東京都</span><span class="date">2026-12-03</span></div>
+<div class="card-title">本庁舎等の清掃作業 １式</div>
+<div class="card-org">衆議院</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">栃木県</span><span class="date">2026-12-03</span></div>
+<div class="card-title">令和８年度宇都宮法務総合庁舎床面等定期清掃作業一式</div>
+<div class="card-org">法務省</div></a>
+<a class="card" href="https://www.nmao.go.jp/wp-content/uploads/2026/12/tender_20261203_cleaning.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">大阪府</span><span class="date">2026-12-03</span></div>
+<div class="card-title">国立国際美術館清掃請負契約</div>
+<div class="card-org">独立行政法人国立美術館国立国際美術館</div></a>
+<a class="card" href="https://www.city.iwanuma.miyagi.jp/business/keiyaku/R81203_jyougesuidoukoukoku_45.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">宮城県</span><span class="date">2026-12-03</span></div>
+<div class="card-title">令和８年度 岩沼市公共下水道事業 汚水管・伏越マンホール清掃業務</div>
+<div class="card-org">宮城県岩沼市</div></a>
+<a class="card" href="https://houmukyoku.moj.go.jp/utsunomiya/content/001474732.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">栃木県</span><span class="date">2026-12-03</span></div>
+<div class="card-title">令和８年度宇都宮法務総合庁舎床面等定期清掃作業 一式</div>
+<div class="card-org">法務省宇都宮地方法務局</div></a>
+<a class="card" href="https://www.p-portal.go.jp/pps-web-biz/UAA01/OAA0101" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">岡山県</span><span class="date">2026-12-02</span></div>
+<div class="card-title">令和8年度岡山刑務所庁舎清掃業務請負契約（第4四半期）</div>
+<div class="card-org">法務省</div></a>
+<a class="card" href="https://www.city.shiogama.miyagi.jp/uploaded/life/59941_155184_misc.pdf" target="_blank" rel="noopener">
+<div class="card-top"><span class="badge">宮城県</span><span class="date">2026-12-02</span></div>
+<div class="card-title">令８−依・単 清掃工場改修工事</div>
+<div class="card-org">宮城県塩竃市</div></a>
 
 </section>
 <section>
 <h2>料金</h2>
+<p class="note">まずは無料版から。</p>
 <div class="plans">
-<div class="plan"><div>無料版</div><div class="price">0円</div>
+<div class="plan"><div class="plan-name">無料版</div><div class="price">0円</div>
 <ul><li>週1回ダイジェスト</li><li>全国の清掃入札一覧</li></ul></div>
-<div class="plan"><div>有料版</div><div class="price">月額2,980円</div>
+<div class="plan"><div class="plan-name">有料版</div><div class="price">月額2,980円</div>
 <ul><li>毎日配信</li><li>締切3日前アラート</li><li>参加資格チェック</li><li>地域の絞り込み</li></ul></div>
 </div>
 </section>
