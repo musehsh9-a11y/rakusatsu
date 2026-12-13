@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://musehsh9-a11y.github.io/nyusatsu-seiso/sitemap.xml
