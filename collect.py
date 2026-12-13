@@ -4,7 +4,11 @@ import urllib.request, urllib.parse, xml.etree.ElementTree as ET
 import json, os, time
 from datetime import date, timedelta
 
-KEYWORDS = ["清掃", "ビルメンテナンス", "庁舎管理", "施設管理"]
+GENRES = {
+    "清掃": ["清掃", "ビルメンテナンス", "庁舎管理", "施設管理"],
+    "警備": ["警備"],
+    "設備保守・点検": ["保守", "点検"],
+}
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 def search(keyword, start, end):
@@ -24,10 +28,12 @@ def collect(days=14):
     end = date.today()
     start = end - timedelta(days=days)
     seen = {}
-    for kw in KEYWORDS:
-        for row in search(kw, start.isoformat(), end.isoformat()):
-            seen[row.get("Key")] = row
-        time.sleep(2)
+    for genre, keywords in GENRES.items():
+        for kw in keywords:
+            for row in search(kw, start.isoformat(), end.isoformat()):
+                row["genre"] = genre
+                seen.setdefault(row.get("Key"), row)
+            time.sleep(2)
     rows = sorted(seen.values(), key=lambda r: r.get("CftIssueDate", ""), reverse=True)
     path = os.path.join(ROOT, "data", f"bids_{end.isoformat()}.json")
     with open(path, "w") as f:

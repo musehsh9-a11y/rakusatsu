@@ -10,23 +10,23 @@ import {
 } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { BidCard } from "@/components/bid-card"
-import { bids, prefs } from "@/lib/bids"
+import { bids, genres, prefs } from "@/lib/bids"
 
 export default function Page() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col px-5">
       <header className="flex flex-col gap-6 py-12 sm:py-20">
         <div className="flex items-center gap-2">
-          <Badge variant="secondary">清掃業者向け</Badge>
+          <Badge variant="secondary">清掃・警備・設備保守向け</Badge>
           <span className="text-sm font-semibold tracking-wide">清掃入札ナビ</span>
         </div>
         <h1 className="break-keep text-4xl font-bold leading-[1.2] tracking-tight sm:text-5xl sm:leading-[1.15]">
-          清掃の入札公告、
+          入札公告、
           <br />
           見逃していませんか。
         </h1>
         <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-          全国の自治体・公的機関が出す清掃業務の入札公告を毎日チェックして、新着だけをメールでお届けします。公告サイトを毎日見回る手間は、もう要りません。
+          全国の自治体・公的機関が出す清掃・警備・設備保守の入札公告を毎日チェックして、新着だけをメールでお届けします。公告サイトを毎日見回る手間は、もう要りません。
         </p>
         <div className="flex flex-col items-stretch gap-3 sm:items-start">
           <Button asChild size="lg" className="h-12 w-full px-8 text-base sm:w-auto">
@@ -43,7 +43,7 @@ export default function Page() {
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
           <h2 className="text-xl font-semibold tracking-tight">
-            直近14日間の清掃入札 {bids.length}件
+            直近14日間の入札 {bids.length}件
           </h2>
           <p className="text-sm text-muted-foreground">
             実際に公告された案件です。タップすると公式公告が開きます。
@@ -52,6 +52,25 @@ export default function Page() {
         <div className="flex flex-col gap-3">
           {bids.slice(0, 50).map((bid) => (
             <BidCard key={bid.Key} bid={bid} />
+          ))}
+        </div>
+      </section>
+
+
+      <section className="flex flex-col gap-4 pt-12">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-xl font-semibold tracking-tight">ジャンル別</h2>
+          <p className="text-sm text-muted-foreground">
+            業種ごとの入札一覧です。
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {genres.map((genre) => (
+            <Link key={genre.slug} href={`/genre/${genre.slug}`}>
+              <Badge variant="outline" className="px-3 py-1 text-sm">
+                {genre.name}（{genre.bids.length}件）
+              </Badge>
+            </Link>
           ))}
         </div>
       </section>
@@ -88,14 +107,14 @@ export default function Page() {
             <CardContent>
               <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
                 <li>週1回ダイジェスト</li>
-                <li>全国の清掃入札一覧</li>
+                <li>全国の入札一覧</li>
               </ul>
             </CardContent>
           </Card>
           <Card>
             <CardHeader>
               <CardDescription>有料版</CardDescription>
-              <CardTitle className="text-3xl">月額2,980円</CardTitle>
+              <CardTitle className="text-3xl">月額3,000円</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="flex flex-col gap-1 text-sm text-muted-foreground">

@@ -16,6 +16,7 @@ export function BidCard({ bid }: { bid: Bid }) {
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div className="flex items-center gap-2">
               <Badge variant="secondary">{bid.PrefectureName}</Badge>
+              <Badge variant="outline">{bid.genre ?? "清掃"}</Badge>
               <span className="flex items-center gap-1 text-xs text-muted-foreground">
                 <CalendarDays className="size-3.5" />
                 {bid.CftIssueDate.slice(0, 10)}
