@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { BidCard } from "@/components/bid-card"
-import { bids, genres, prefs } from "@/lib/bids"
+import { bids, genres, periodLabel, prefs, updatedLabel } from "@/lib/bids"
 
 export default function Page() {
   return (
@@ -26,7 +26,7 @@ export default function Page() {
           見逃していませんか。
         </h1>
         <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-          全国の自治体・公的機関が出す清掃・警備・設備保守の入札公告を毎日チェックして、新着だけをメールでお届けします。公告サイトを毎日見回る手間は、もう要りません。
+          全国の自治体・公的機関が出す清掃・警備・設備保守の入札公告を、官公需情報ポータルから毎日収集して一覧化しています。メールでの新着配信は現在準備中で、先行登録いただいた方から順にご案内します。
         </p>
         <div className="flex flex-col items-stretch gap-3 sm:items-start">
           <Button asChild size="lg" className="h-12 w-full px-8 text-base sm:w-auto">
@@ -35,7 +35,7 @@ export default function Page() {
             </a>
           </Button>
           <p className="text-sm text-muted-foreground">
-            週1回の無料ダイジェストから。いつでも解除できます。
+            配信開始時にメールでお知らせします。登録は無料です。
           </p>
         </div>
         </header>
@@ -43,10 +43,10 @@ export default function Page() {
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
           <h2 className="text-xl font-semibold tracking-tight">
-            直近14日間の入札 {bids.length}件
+            {periodLabel}に公告された入札 {bids.length}件（最終更新: {updatedLabel}）
           </h2>
           <p className="text-sm text-muted-foreground">
-            実際に公告された案件です。タップすると公式公告が開きます。
+            実際に公告された案件です。タップすると公式公告が開きます。新着50件を表示しています。全件はジャンル別・都道府県別からご覧ください。
           </p>
         </div>
         <div className="flex flex-col gap-3">
@@ -79,7 +79,7 @@ export default function Page() {
         <div className="flex flex-col gap-1">
           <h2 className="text-xl font-semibold tracking-tight">都道府県別</h2>
           <p className="text-sm text-muted-foreground">
-            地域ごとの清掃入札一覧です。
+            地域ごとの入札一覧です（清掃・警備・設備保守）。
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -106,22 +106,20 @@ export default function Page() {
             </CardHeader>
             <CardContent>
               <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
-                <li>週1回ダイジェスト</li>
-                <li>全国の入札一覧</li>
+                <li>入札一覧の閲覧</li>
+                <li>週1回ダイジェスト（準備中）</li>
               </ul>
             </CardContent>
           </Card>
           <Card>
             <CardHeader>
-              <CardDescription>有料版</CardDescription>
-              <CardTitle className="text-3xl">月額3,000円</CardTitle>
+              <CardDescription>有料版（準備中）</CardDescription>
+              <CardTitle className="text-3xl">月額3,000円（予定）</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
-                <li>毎日配信</li>
-                <li>締切3日前アラート</li>
-                <li>参加資格チェック</li>
-                <li>地域の絞り込み</li>
+                <li>毎日配信（予定）</li>
+                <li>地域・ジャンルの絞り込み配信（予定）</li>
               </ul>
             </CardContent>
           </Card>
@@ -130,7 +128,7 @@ export default function Page() {
 
       <Separator className="mt-16" />
       <footer className="py-8 text-xs text-muted-foreground">
-        本サービスは官公需情報ポータルサイト等の公開情報をもとに作成しています。公告の正確な内容は各機関の公式公告をご確認ください。
+        本サービスは官公需情報ポータルサイトの公開情報を、キーワード（清掃／警備／保守／点検等）で検索して作成しています。案件名にキーワードを含まない公告や、都道府県が特定できない全国機関の公告は含まれない場合があります。公告の正確な内容は各機関の公式公告をご確認ください。
       </footer>
     </div>
   )

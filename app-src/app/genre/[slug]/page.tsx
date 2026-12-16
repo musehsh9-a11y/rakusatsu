@@ -27,7 +27,7 @@ export async function generateMetadata({
   if (!genre) return {}
   return {
     title: `${genre.name}の入札一覧｜らくさつ`,
-    description: `全国の自治体・公的機関で公告された${genre.name}業務の入札案件一覧。直近14日間で${genre.bids.length}件。毎日チェックして新着をお届けします。`,
+    description: `全国の自治体・公的機関で公告された${genre.name}業務の入札案件一覧。直近15日間で${genre.bids.length}件。メールでの新着配信は準備中です。`,
     alternates: { canonical: `/genre/${slug}` },
   }
 }
@@ -51,8 +51,8 @@ export default async function GenrePage({
           {genre.name}の入札
         </h1>
         <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-          直近14日間に公告された{genre.name}業務の入札 {genre.bids.length}
-          件です。毎日チェックして、新着だけをメールでお届けします。
+          直近15日間に公告された{genre.name}業務の入札 {genre.bids.length}
+          件です。メールでの新着配信は現在準備中で、先行登録いただいた方から順にご案内します。
         </p>
         <div className="flex flex-col items-stretch gap-3 sm:items-start">
           <Button asChild size="lg" className="h-12 w-full px-8 text-base sm:w-auto">
@@ -61,11 +61,16 @@ export default async function GenrePage({
             </a>
           </Button>
           <p className="text-sm text-muted-foreground">
-            週1回の無料ダイジェストから。いつでも解除できます。
+            配信開始時にメールでお知らせします。登録は無料です。
           </p>
         </div>
       </header>
 
+      {genre.bids.length > 100 && (
+        <p className="pb-3 text-sm text-muted-foreground">
+          新着100件を表示しています。
+        </p>
+      )}
       <section className="flex flex-col gap-3">
         {genre.bids.slice(0, 100).map((bid) => (
           <BidCard key={bid.Key} bid={bid} />
@@ -85,22 +90,20 @@ export default async function GenrePage({
                   </CardHeader>
                   <CardContent>
                     <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
-                      <li>週1回ダイジェスト</li>
-                      <li>全国の入札一覧</li>
+                      <li>入札一覧の閲覧</li>
+                      <li>週1回ダイジェスト（準備中）</li>
                     </ul>
                   </CardContent>
                 </Card>
                 <Card>
                   <CardHeader>
-                    <CardDescription>有料版</CardDescription>
-                    <CardTitle className="text-3xl">月額3,000円</CardTitle>
+                    <CardDescription>有料版（準備中）</CardDescription>
+                    <CardTitle className="text-3xl">月額3,000円（予定）</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
-                      <li>毎日配信</li>
-                      <li>締切3日前アラート</li>
-                      <li>参加資格チェック</li>
-                      <li>地域の絞り込み</li>
+                      <li>毎日配信（予定）</li>
+                      <li>地域・ジャンルの絞り込み配信（予定）</li>
                     </ul>
                   </CardContent>
                 </Card>
@@ -109,7 +112,7 @@ export default async function GenrePage({
 
       <Separator className="mt-16" />
       <footer className="py-8 text-xs text-muted-foreground">
-        本サービスは官公需情報ポータルサイト等の公開情報をもとに作成しています。公告の正確な内容は各機関の公式公告をご確認ください。
+        本サービスは官公需情報ポータルサイトの公開情報を、キーワード（清掃／警備／保守／点検等）で検索して作成しています。案件名にキーワードを含まない公告や、都道府県が特定できない全国機関の公告は含まれない場合があります。公告の正確な内容は各機関の公式公告をご確認ください。
       </footer>
     </div>
   )

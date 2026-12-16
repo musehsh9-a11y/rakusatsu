@@ -19,8 +19,8 @@ export async function generateMetadata({
   const pref = prefs.find((p) => p.code === code)
   if (!pref) return {}
   return {
-    title: `${pref.name}の清掃入札一覧｜らくさつ`,
-    description: `${pref.name}で公告された清掃業務の入札案件一覧。直近14日間で${pref.bids.length}件。自治体・公的機関の清掃入札を毎日チェックして新着をお届けします。`,
+    title: `${pref.name}の入札一覧｜らくさつ`,
+    description: `${pref.name}で公告された清掃・警備・設備保守の入札案件一覧。直近15日間で${pref.bids.length}件。メールでの新着配信は準備中です。`,
     alternates: { canonical: `/pref/${code}` },
   }
 }
@@ -41,11 +41,11 @@ export default async function PrefPage({
           らくさつ
         </Link>
         <h1 className="text-4xl font-bold leading-tight tracking-tight">
-          {pref.name}の清掃入札
+          {pref.name}の入札
         </h1>
         <p className="text-lg text-muted-foreground">
-          直近14日間に{pref.name}で公告された清掃業務の入札 {pref.bids.length}
-          件です。
+          直近15日間に{pref.name}で公告された清掃・警備・設備保守の入札{" "}
+          {pref.bids.length}件です。
         </p>
         <div className="flex flex-col items-start gap-3">
           <Button asChild size="lg">
@@ -54,7 +54,7 @@ export default async function PrefPage({
             </a>
           </Button>
           <p className="text-sm text-muted-foreground">
-            週1回の無料ダイジェストから。いつでも解除できます。
+            配信開始時にメールでお知らせします。登録は無料です。
           </p>
         </div>
       </header>
@@ -67,7 +67,7 @@ export default async function PrefPage({
 
       <Separator className="mt-16" />
       <footer className="py-8 text-xs text-muted-foreground">
-        本サービスは官公需情報ポータルサイト等の公開情報をもとに作成しています。公告の正確な内容は各機関の公式公告をご確認ください。
+        本サービスは官公需情報ポータルサイトの公開情報を、キーワード（清掃／警備／保守／点検等）で検索して作成しています。案件名にキーワードを含まない公告や、都道府県が特定できない全国機関の公告は含まれない場合があります。公告の正確な内容は各機関の公式公告をご確認ください。
       </footer>
     </div>
   )
